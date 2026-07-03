@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--color-background-default);
+  --color-foreground: var(--color-text-default);
+  --color-card: var(--color-background-input-default);
+  --color-card-foreground: var(--color-text-default);
+  --color-popover: var(--color-background-input-default);
+  --color-popover-foreground: var(--color-text-default);
+  --color-primary: var(--color-background-brand-bold-default);
+  --color-primary-foreground: var(--color-text-inverse);
+  --color-secondary: var(--color-background-neutral-default);
+  --color-secondary-foreground: var(--color-text-default);
+  --color-muted: var(--color-background-neutral-default);
+  --color-muted-foreground: var(--color-text-subtle);
+  --color-accent: var(--color-background-selected-default);
+  --color-accent-foreground: var(--color-text-selected);
+  --color-accent-gray-subtlest: var(--color-background-accent-gray-subtlest-default);
+  --color-destructive: var(--color-background-danger-bold-hovered);
+  --color-destructive-foreground: var(--color-text-inverse);
+  --color-border: var(--color-border-default);
+  --color-input: var(--color-border-input);
+  --color-ring: var(--color-border-focused);
+  --color-success: var(--color-background-success-bold-default);
+  --color-success-foreground: var(--color-text-success);
+  --color-success-muted: var(--color-background-success-default);
+  --color-warning: var(--color-background-warning-bold-default);
+  --color-warning-foreground: var(--color-text-warning);
+  --color-warning-muted: var(--color-background-warning-default);
+  --color-info: var(--color-background-information-bold-default);
+  --color-info-foreground: var(--color-text-information);
+  --color-info-muted: var(--color-background-information-default);
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-l);
+  --radius-xl: 1.5rem;
+
+  --font-sans: "Lexend", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* @layer components {
+  .shadcn-docs {
+    --background: #ffffff;
+    --foreground: #09090b;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    --popover: #ffffff;
+    --popover-foreground: #09090b;
+    --primary: #18181b;
+    --primary-hover: #27272a;
+    --primary-active: #3f3f46;
+    --primary-foreground: #fafafa;
+    --secondary: #f4f4f5;
+    --secondary-hover: #e4e4e7;
+    --secondary-active: #d4d4d8;
+    --secondary-foreground: #18181b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
+    --accent: #f4f4f5;
+    --accent-hover: #e4e4e7;
+    --accent-foreground: #18181b;
+    --destructive: #dc2626;
+    --destructive-hover: #b91c1c;
+    --destructive-active: #991b1b;
+    --destructive-foreground: #fafafa;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: #a1a1aa;
+    --radius: 0.5rem;
+    color-scheme: light;
+  }
+
+  .dark .shadcn-docs {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #09090b;
+    --card-foreground: #fafafa;
+    --popover: #18181b;
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-hover: #e4e4e7;
+    --primary-active: #d4d4d8;
+    --primary-foreground: #18181b;
+    --secondary: #27272a;
+    --secondary-hover: #3f3f46;
+    --secondary-active: #52525b;
+    --secondary-foreground: #fafafa;
+    --muted: #27272a;
+    --muted-foreground: #a1a1aa;
+    --accent: #27272a;
+    --accent-hover: #3f3f46;
+    --accent-foreground: #fafafa;
+    --destructive: #ef4444;
+    --destructive-hover: #dc2626;
+    --destructive-active: #b91c1c;
+    --destructive-foreground: #fafafa;
+    --border: #27272a;
+    --input: #3f3f46;
+    --ring: #71717a;
+    color-scheme: dark;
+  }
+
+  .shadcn-docs pre,
+  .shadcn-docs code,
+  .shadcn-docs kbd {
+    font-family: var(--font-mono);
+  }
+
+  .shadcn-docs ::selection {
+    background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+
+  .shadcn-docs * {
+    scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+  }
+} */
